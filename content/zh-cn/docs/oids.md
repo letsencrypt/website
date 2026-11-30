@@ -1,7 +1,7 @@
 ---
 title: 对象标识符
 slug: oids
-lastmod: 2025-09-25
+lastmod: 2026-11-19
 show_lastmod: false
 ---
 
@@ -44,3 +44,5 @@ show_lastmod: false
 | <code>1.3.6.1.4.1.44947.2.<b>26</b></code>                  | Let's Encrypt YR1                                                                                                                                                                                                                                                                                                   |
 | <code>1.3.6.1.4.1.44947.2.<b>27</b></code>                  | Let's Encrypt YR2                                                                                                                                                                                                                                                                                                   |
 | <code>1.3.6.1.4.1.44947.2.<b>28</b></code>                  | Let's Encrypt YR3                                                                                                                                                                                                                                                                                                   |
+| <code>1.3.6.1.4.1.44947.<b>3</b></code>                                     | Let's Encrypt 测试环境中的 MTC 证书颁发者                                                                                                                                                                                                                                                                                      |
+| <code>1.3.6.1.4.1.44947.<b>4</b></code>                                     | 保留用于 Let's Encrypt 内部测试                                                                                                                                                                                                                                                                                             |
