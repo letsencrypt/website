@@ -1,9 +1,11 @@
-<div class="text-white section-padding-xl relative overflow-hidden">
-  <div class="hero-bg bg-position-[top_left] md:bg-position-[top_center]"></div>
+<div class="group/hero text-white section-padding-xl relative overflow-hidden">
+  <div class="hero-bg bg-position-[top_left] md:bg-position-[top_center]">
+    <div class="absolute inset-0 hidden group-has-[[data-campaign]:not([hidden])]/hero:block bg-[linear-gradient(180deg,transparent,#001931a6)] lg:bg-[linear-gradient(90deg,transparent_30%,#0019318c)]"></div>
+  </div>
   <div class="relative z-10 pb-5">
     <div class="container mx-auto px-4">
-      <div class="grid md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-8">
+      <div class="grid md:grid-cols-12 gap-8 items-center max-lg:group-has-[[data-campaign]:not([hidden])]/hero:grid-cols-1 max-lg:group-has-[[data-campaign]:not([hidden])]/hero:gap-9 lg:group-has-[[data-campaign]:not([hidden])]/hero:gap-x-[clamp(32px,5vw,80px)]">
+        <div class="md:col-span-8 max-lg:group-has-[[data-campaign]:not([hidden])]/hero:col-auto lg:group-has-[[data-campaign]:not([hidden])]/hero:col-span-6">
           <div class="text-left">
             <h1 class="text-4xl md:text-6xl font-bold mb-3 leading-[1.05] md:leading-[1.05]">
               {{ safeHTML (T "home_hero_heading") }}
@@ -22,8 +24,9 @@
             </div>
           </div>
         </div>
-        <div class="md:col-span-4">
-          &nbsp;
+        <div class="md:col-span-4 max-lg:group-has-[[data-campaign]:not([hidden])]/hero:col-auto lg:group-has-[[data-campaign]:not([hidden])]/hero:col-span-6">
+          <span class="group-has-[[data-campaign]:not([hidden])]/hero:hidden" aria-hidden="true">&nbsp;</span>
+          {{ partial "site-banner.html" (dict "page" . "container" "" "hero" true) }}
         </div>
       </div>
     </div>

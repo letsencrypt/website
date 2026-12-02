@@ -93,6 +93,9 @@
   </div>
 </header>
 
-{{ partial "site-banner.html" (dict "page" . "container" "container mx-auto px-4") }}
+{{/* Scheduled donations appear in the homepage hero, not above every page. */}}
+{{ if .Site.Params.site_banner_enabled }}
+  {{ partial "site-banner.html" (dict "page" . "container" "container mx-auto px-4" "simpleOnly" true) }}
+{{ end }}
 
 <div id="main-content"></div>

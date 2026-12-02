@@ -4,11 +4,13 @@
  */
 (() => {
   "use strict";
-  const root = document.querySelector("[data-site-banner]");
-  if (!root) return;
+  document.querySelectorAll("[data-site-banner]").forEach(root => {
+  if (root.dataset.siteBannerReady) return;
+  root.dataset.siteBannerReady = "true";
   const config = JSON.parse(root.dataset.siteBanner);
-  const message = root.querySelector(".site-banner__message");
-  const button = root.querySelector(".site-banner__cta");
+  const message = root.querySelector("[data-banner-message]");
+  const heading = root.querySelector("[data-banner-heading]");
+  const button = root.querySelector("[data-banner-cta]");
   const close = root.querySelector(".site-banner__close");
   const schedule = config.schedule || [];
   const simple = config.enabled && config.text ? config : null;
@@ -23,11 +25,16 @@
   let active;
   let timer;
   const isDismissed = banner => {
+    if (!close) return false;
     if (dismissed.has(key(banner))) return true;
     if (previewing) return false;
     try { return localStorage.getItem(key(banner)) === "1"; } catch { return false; }
   };
   const show = banner => {
+    if (heading) {
+      heading.textContent = banner.heading || "";
+      heading.hidden = !banner.heading;
+    }
     const href = banner.href || config.href;
     const label = banner.label || config.label;
     if (href && !label) {
@@ -48,7 +55,7 @@
   const header = document.querySelector("header");
   const position = () => {
     root.style.marginBlockStart = "";
-    if (root.hidden || !header) return;
+    if (root.hidden || !header || root.hasAttribute("data-campaign")) return;
     const mode = getComputedStyle(header).position;
     if (mode !== "absolute" && mode !== "fixed") return;
     const bottom = header.getBoundingClientRect().bottom + (mode === "fixed" ? 0 : window.scrollY);
@@ -67,7 +74,7 @@
     const next = schedule.flatMap(entry => [Date.parse(entry.start), Date.parse(entry.end)]).filter(time => time > now);
     if (next.length) timer = setTimeout(render, Math.min(60000, Math.min(...next) - now));
   };
-  close.addEventListener("click", () => {
+  close?.addEventListener("click", () => {
     if (!active) return;
     dismissed.add(key(active));
     if (!previewing) {
@@ -82,4 +89,5 @@
   window.addEventListener("resize", position);
   if (header && window.ResizeObserver) new ResizeObserver(position).observe(header);
   render();
+  });
 })();

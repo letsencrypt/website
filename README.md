@@ -77,7 +77,7 @@ Created page: ./content/en/docs/new-page.md
 
 ## Site banner
 
-`layouts/partials/site-banner.html` shows a dismissible banner below the navigation on English pages. All of its settings go in the site config under `[params]`:
+`layouts/partials/site-banner.html` shows scheduled donation messages in the English homepage hero. On desktop they sit beside the headline with both columns vertically centered; below 1024px they stack beneath it. Campaign text and its button are centered within their column. The homepage campaign has no dismiss control and ignores earlier banner dismissals; other announcements remain dismissible. A simple enabled announcement still appears below the navigation. All of its settings go in the site config under `[params]`:
 
 ```toml
 site_banner_enabled = true
@@ -86,6 +86,6 @@ site_banner_href = "https://example.org/"  # optional link
 site_banner_label = "Button text"          # optional; without it the message is the link
 ```
 
-For messages with dates, add `[[params.site_banner_schedule]]` entries with `start`, `end` and `text`, plus optional `href`, `label` and `id`. Times are ISO 8601 with an offset; an entry without `href` or `label` uses the ones above. While a scheduled message is active, it replaces the simple banner. Colors are in `static/site-banner/theme.css`. Closing the banner is remembered in the browser's `localStorage` (no cookies).
+For messages with dates, add `[[params.site_banner_schedule]]` entries with `start`, `end` and `text`, plus optional `href`, `label` and `id`. Homepage campaign entries may also provide `heading`, rendered as a separate centered heading above the message. Times are ISO 8601 with an offset; an entry without `href` or `label` uses the ones above. While a scheduled message is active, it replaces the simple banner. Colors are in `static/site-banner/theme.css`. Closing the banner is remembered in the browser's `localStorage` (no cookies).
 
 On Netlify previews and local builds, `?banner-time=<ISO 8601 time>` (for example `?banner-time=2026-12-01T18:00:00Z`) or `?banner=<id>` previews the schedule. The live site ignores both.

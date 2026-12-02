@@ -4,18 +4,32 @@
 {{ $page := .page }}
 {{ $p := site.Params }}
 {{ $schedule := $p.site_banner_schedule | default slice }}
+{{ if .simpleOnly }}{{ $schedule = slice }}{{ end }}
 {{ if and (eq $page.Language.Lang "en") (or $p.site_banner_enabled $schedule) }}
-  {{ $config := dict "enabled" ($p.site_banner_enabled | default false) "text" ($p.site_banner_text | default "") "href" ($p.site_banner_href | default "") "label" ($p.site_banner_label | default "") "schedule" $schedule }}
+  {{ $enabled := and (not .hero) ($p.site_banner_enabled | default false) }}
+  {{ $config := dict "enabled" $enabled "text" ($p.site_banner_text | default "") "href" ($p.site_banner_href | default "") "label" ($p.site_banner_label | default "") "schedule" $schedule }}
+  {{ if .hero }}
+  <aside class="text-center text-white" aria-label="Announcement" data-campaign data-site-banner="{{ $config | jsonify }}" hidden>
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-5 border-t border-white/30 pt-7 lg:max-w-[30rem] lg:gap-6 lg:border-0 lg:pt-0">
+      <div class="text-[clamp(22px,3vw,26px)] lg:text-[clamp(28px,2.8vw,36px)] font-bold leading-tight tracking-[-0.02em] text-pretty text-shadow-[0_1px_4px_rgb(0_0_0/25%)]">
+        <h2 class="mb-[0.2em] text-[length:inherit] font-bold leading-tight" data-banner-heading hidden></h2>
+        <p class="m-0 [&_a]:text-inherit [&_a]:underline" data-banner-message></p>
+      </div>
+      <a class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border-2 border-transparent bg-le-yellow px-5 py-2 text-base leading-[1.4] font-bold text-le-blue no-underline hover:underline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white" data-banner-cta hidden></a>
+    </div>
+  </aside>
+  {{ else }}
   <link rel="stylesheet" href="{{ "site-banner/site-banner.css" | relURL }}?v={{ readFile "static/site-banner/site-banner.css" | md5 }}">
   <link rel="stylesheet" href="{{ "site-banner/theme.css" | relURL }}?v={{ readFile "static/site-banner/theme.css" | md5 }}">
   <aside class="site-banner" aria-label="Announcement" data-site-banner="{{ $config | jsonify }}" hidden>
     <div class="{{ .container }}">
       <div class="site-banner__inner">
-        <p class="site-banner__message"></p>
-        <a class="site-banner__cta" hidden></a>
+        <p class="site-banner__message" data-banner-message></p>
+        <a class="site-banner__cta" data-banner-cta hidden></a>
         <button class="site-banner__close" type="button" aria-label="Dismiss banner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19" /></svg></button>
       </div>
     </div>
   </aside>
+  {{ end }}
   <script src="{{ "site-banner/site-banner.js" | relURL }}?v={{ readFile "static/site-banner/site-banner.js" | md5 }}" defer></script>
 {{ end }}
