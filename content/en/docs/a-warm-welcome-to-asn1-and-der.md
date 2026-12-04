@@ -1,7 +1,7 @@
 ---
 title: A Warm Welcome to ASN.1 and DER
 slug: a-warm-welcome-to-asn1-and-der
-lastmod: 2021-03-21
+lastmod: 2026-12-01
 ---
 This document provides a gentle introduction to the data structures and
 formats that define the certificates used in HTTPS. It should be
@@ -107,6 +107,13 @@ and "encoding" interchangeably.
 
 The Types
 =========
+
+BOOLEAN
+-------
+
+A BOOLEAN has two possible values, TRUE and FALSE. For example, the
+`critical` field in an X.509 certificate extension is a BOOLEAN. Its
+default is FALSE, so DER omits the field when the extension is not critical.
 
 INTEGER
 -------
@@ -461,6 +468,7 @@ table {
 
 | Tag (decimal)         | Tag (hex)             | Type                  |
 | ---------------------:| ---------------------:| --------------------- |
+| 1                     | 01                    | BOOLEAN               |
 | 2                     | 02                    | INTEGER               |
 | 3                     | 03                    | BIT STRING            |
 | 4                     | 04                    | OCTET STRING          |
@@ -658,7 +666,7 @@ definite or indefinite length. Primitive encoding always uses definite
 length, because there's no way to express indefinite length without using
 constructed encoding.
 
-INTEGER, OBJECT IDENTIFIER, and NULL must use primitive encoding.
+BOOLEAN, INTEGER, OBJECT IDENTIFIER, and NULL must use primitive encoding.
 SEQUENCE, SEQUENCE OF, SET, and SET OF must use constructed encoding
 (because they are inherently concatenations of multiple values).
 BIT STRING, OCTET STRING, UTCTime, GeneralizedTime, and the various
@@ -742,6 +750,14 @@ Encoding of specific types
 
 In this section we'll talk about how the value of each type is encoded,
 with examples.
+
+BOOLEAN encoding
+----------------
+
+A BOOLEAN uses a single value byte. BER uses 00 for FALSE and permits any
+nonzero byte for TRUE. DER requires FF for TRUE. Including the tag and
+length, the complete DER encodings are `01 01 00` for FALSE and `01 01 FF`
+for TRUE.
 
 INTEGER encoding
 ----------------
