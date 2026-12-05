@@ -1,7 +1,7 @@
 ---
 title: Úvod do ASN.1 a DER
 slug: a-warm-welcome-to-asn1-and-der
-lastmod: 2021-03-21
+lastmod: 2026-12-01
 ---
 
 Tento dokument poskytuje základní úvod do datových struktur a formátů definujících certifikáty používané v HTTPS. Měl by být přístupný každému, kdo má trochu zkušenosti s informatikou a je alespoň obeznámen s problematikou certifikátů.
@@ -50,6 +50,11 @@ Nejprve popíšeme typy a zápis používané v ASN.1 a poté vysvětlíme, jak 
 
 Typy
 =========
+
+BOOLEAN
+-------
+
+BOOLEAN může nabývat dvou hodnot: TRUE a FALSE. Například pole `critical` v rozšíření certifikátu X.509 má typ BOOLEAN. Výchozí hodnota je FALSE, takže pokud rozšíření není kritické, DER toto pole vynechá.
 
 INTEGER
 -------
@@ -242,6 +247,7 @@ table {
 
 | Tag (desítkově) | Tag (hexadecimálně) | Typ                    |
 | ---------------:| -------------------:| ---------------------- |
+|               1 |                  01 | BOOLEAN                |
 |               2 |                  02 | INTEGER                |
 |               3 |                  03 | BIT STRING             |
 |               4 |                  04 | OCTET STRING           |
@@ -360,7 +366,7 @@ Konstruované a primitivní kódování
 
 Bit 6 prvního bajtu tagu určuje, zda je hodnota zakódována v primitivní, nebo konstruované formě. Primitivní kódování vyjadřuje hodnotu přímo. Například u UTF8String by ji tvořil pouze samotný řetězec v bajtech UTF-8. Konstruované kódování vyjadřuje hodnotu zřetězením jiných zakódovaných hodnot. Jak je popsáno v části „Neurčená délka“, UTF8String v konstruovaném kódování by se skládal z několika zřetězených zakódovaných UTF8String, každého s vlastním tagem a délkou. Délka celého UTF8String by byla součtem délek všech těchto zřetězených zakódovaných hodnot v bajtech. Konstruované kódování může používat určenou i neurčenou délku. Primitivní kódování vždy používá určenou délku, protože neurčenou délku nelze vyjádřit bez konstruovaného kódování.
 
-INTEGER, OBJECT IDENTIFIER a NULL musí používat primitivní kódování. SEQUENCE, SEQUENCE OF, SET a SET OF musí používat konstruované kódování, protože ze své podstaty zřetězují více hodnot. BIT STRING, OCTET STRING, UTCTime, GeneralizedTime a různé řetězcové typy mohou podle volby odesílatele používat primitivní i konstruované kódování, ovšem pouze v BER. V DER musí všechny typy, které umožňují volbu mezi primitivním a konstruovaným kódováním, používat primitivní kódování.
+BOOLEAN, INTEGER, OBJECT IDENTIFIER a NULL musí používat primitivní kódování. SEQUENCE, SEQUENCE OF, SET a SET OF musí používat konstruované kódování, protože ze své podstaty zřetězují více hodnot. BIT STRING, OCTET STRING, UTCTime, GeneralizedTime a různé řetězcové typy mohou podle volby odesílatele používat primitivní i konstruované kódování, ovšem pouze v BER. V DER musí všechny typy, které umožňují volbu mezi primitivním a konstruovaným kódováním, používat primitivní kódování.
 
 EXPLICIT a IMPLICIT
 --------------------
@@ -418,6 +424,11 @@ Kódování jednotlivých typů
 ==========================
 
 Na příkladech si ukážeme, jak se kódují hodnoty jednotlivých typů.
+
+Kódování BOOLEAN
+----------------
+
+Hodnota BOOLEAN se kóduje jedním bajtem. BER kóduje FALSE jako 00 a pro TRUE připouští libovolný nenulový bajt. DER vyžaduje FF pro TRUE. Včetně tagu a délky je úplný zápis v DER `01 01 00` pro FALSE a `01 01 FF` pro TRUE.
 
 Kódování INTEGER
 ----------------
