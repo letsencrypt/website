@@ -149,6 +149,13 @@ to = "https://letsencrypt.org/:splat"
 status = 301
 force = true
 
+# The old helloworld site is hosted here now
+[[redirects]]
+from = "https://helloworld.letsencrypt.org/*"
+to = "https://letsencrypt.org/helloworld/"
+status = 301
+force = true
+
 [[redirects]]
 from = "/jobs"
 to = "https://www.abetterinternet.org/careers"
