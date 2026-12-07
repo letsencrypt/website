@@ -156,6 +156,13 @@ to = "https://letsencrypt.org/helloworld/"
 status = 301
 force = true
 
+# Our status page is hosted by status.io
+[[redirects]]
+from = "https://status.letsencrypt.org/*"
+to = "https://letsencrypt.status.io/:splat"
+status = 301
+force = true
+
 [[redirects]]
 from = "/jobs"
 to = "https://www.abetterinternet.org/careers"
