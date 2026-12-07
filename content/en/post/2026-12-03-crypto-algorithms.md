@@ -16,7 +16,7 @@ Our engineers have been busy implementing support for post-quantum algorithms in
 
 Given recent information, we will be accelerating this work. We do not have a specific timeline to announce, but we are aiming to make MTCs generally available in early February 2027. Timing depends on both our own progress and coordination with other PKI ecosystem stakeholders including root programs and browsers.
 
-We recommend that all ACME clients implement support for MTCs. This includes adding support for [profiles](https://www.ietf.org/archive/id/draft-ietf-acme-profiles-03.html), ensuring ML-DSA is a supported algorithm, and adding support for acquiring [landmark relative certificates](https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.html#name-acme-extensions).
+We recommend that all ACME client developers implement support for MTCs. This includes adding support for [profiles](https://www.ietf.org/archive/id/draft-ietf-acme-profiles-03.html), ensuring ML-DSA is a supported algorithm, and adding support for acquiring [landmark relative certificates](https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-09.html#name-acme-extensions). ACME client users should make sure to upgrade to the latest version.
 
 ## ECDSA Key Sizes
 
