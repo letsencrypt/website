@@ -1,7 +1,7 @@
 ---
 title: ASN.1 与 DER 轻松入门
 slug: a-warm-welcome-to-asn1-and-der
-lastmod: 2021-03-21
+lastmod: 2026-12-01
 ---
 
 本文以轻松的笔触介绍了 HTTPS 证书背后的数据结构和格式，只要稍有计算机科学知识并对数字证书略知一二就不难理解。
@@ -50,6 +50,11 @@ DER 格式的证书通常会进一步转换成 PEM 格式，这一过程采用 [
 
 类型
 =========
+
+BOOLEAN
+-------
+
+BOOLEAN 类型只有两种可能的取值，TRUE 和 FALSE。例如，X.509 证书扩展中的 `critical` 字段就是 BOOLEAN 类型，其默认值为 FALSE，所以非关键的扩展在 DER 编码中会省略该字段。
 
 INTEGER
 -------
@@ -242,6 +247,7 @@ table {
 
 | 标签（十进制） |     标签（十六进制） | 对应类型                   |
 | -------:| ------------:| ---------------------- |
+|       1 |           01 | BOOLEAN                |
 |       2 |           02 | INTEGER                |
 |       3 |           03 | BIT STRING             |
 |       4 |           04 | OCTET STRING           |
@@ -360,7 +366,7 @@ DER 禁止使用不定长编码，所以必须使用定长编码，提前写明�
 
 标签中第一个字节的第 6 位表示该字段是单一 (primitive) 字段还是复合 (constructed) 字段。单一字段中存储的就是数据本身，比如 UTF8String 的数据就是经过 UTF-8 编码的字符串。复合字段存储的则是若干其他字段，经过编码后拼接在一起。例如“不定长编码”一节中提到的不定长 UTF8String 就会有多个 UTF8String 字段（各有标签和长度）编码后连在一起，形成复合字段。复合字段的长度便是拼接后各字段的总字节数。复合字段可以采用定长或不定长编码，而单一字段只能用定长编码，因为其数据中没有其他字段，也就无法表明数据该在哪里结束。
 
-INTEGER、OBJECT IDENTIFIER 和 NULL 类型必须是单一字段，而 SEQUENCE、SEQUENCE OF、SET 和 SET OF 类型必须是复合字段（因为它们的作用本来就是存放多个元素）。 BIT STRING、OCTET STRING、UTCTime、GeneralizedTime 还有各种字符串类型既可以是单一字段，也可以是复合字段，在 BER 中编码者可以自行决定，但在 DER 中凡是单一、复合均可的类型都必须用单一字段。
+BOOLEAN、INTEGER、OBJECT IDENTIFIER 和 NULL 类型必须是单一字段，而 SEQUENCE、SEQUENCE OF、SET 和 SET OF 类型必须是复合字段（因为它们的作用本来就是存放多个元素）。 BIT STRING、OCTET STRING、UTCTime、GeneralizedTime 还有各种字符串类型既可以是单一字段，也可以是复合字段，在 BER 中编码者可以自行决定，但在 DER 中凡是单一、复合均可的类型都必须用单一字段。
 
 EXPLICIT 与 IMPLICIT
 --------------------
@@ -418,6 +424,11 @@ AUTOMATIC TAGS 的作用与 IMPLICIT TAGS 相同，只是标签的数值（`[0]`
 ==========================
 
 我们接下来结合具体示例看看各种类型究竟是如何编码的。
+
+BOOLEAN 的编码
+----------------
+
+BOOLEAN 的编码只有一个字节。在 BER 中，00 表示 FALSE，任意非零值都表示 TRUE。 DER 则要求 TRUE 必须用 FF 表示。因此，加上标签和长度后，FALSE 的完整 DER 编码是 `01 01 00`，TRUE 则是 `01 01 FF`。
 
 INTEGER 的编码
 ----------------
