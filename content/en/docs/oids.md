@@ -1,7 +1,7 @@
 ---
 title: Object Identifiers
 slug: oids
-lastmod: 2026-11-19
+lastmod: 2026-12-09
 show_lastmod: false
 ---
 
