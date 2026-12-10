@@ -7,7 +7,7 @@ show_lastmod: false
 
 An Object Identifier (OID) is a dot-separated sequence of numbers used to uniquely identify various objects within the WebPKI. For example, every extension within an X.509 certificate is uniquely identified by an OID, and the OID `2.5.29.15` identifies the [Key Usage](https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.3) extension. Similarly, the OID `2.23.140.1.2.1` can be placed within the body of the [Certificate Policies](https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.4) extension to indicate that the certificate was validated according to the [CA/Browser Forum's "Domain Validated" criteria](https://github.com/cabforum/servercert/blob/main/docs/BR.md#12-document-name-and-identification).
 
-Some OIDs may refer to [trust anchor IDs](https://datatracker.ietf.org/doc/draft-ietf-tls-trust-anchor-ids/), generally used for [Merkle Tree certificate PKI](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/). OIDs under trust anchor ID OIDs are assigned roughly by chronological issuance date.
+Some OIDs may refer to [trust anchor IDs](https://datatracker.ietf.org/doc/draft-ietf-tls-trust-anchor-ids/), generally used for [Merkle Tree Certificate PKI](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/). OIDs under trust anchor ID OIDs are assigned roughly by chronological issuance date.
 
 This page lists the OIDs used by Let's Encrypt, documents what each OID means, and points to where we use them.
 
@@ -48,7 +48,7 @@ This page lists the OIDs used by Let's Encrypt, documents what each OID means, a
 | <code>1.3.6.1.4.1.44947.2.<b>28</b></code> | Let's Encrypt YR3          |
 | <code>1.3.6.1.4.1.44947.<b>3</b></code>    | Let's Encrypt staging directly-signed PKI trust anchor IDs |
 | <code>1.3.6.1.4.1.44947.<b>4</b></code>    | Reserved for Let's Encrypt internal tests |
-| <code>1.3.6.1.4.1.44947.<b>5</b></code>    | Let's Encrypt production Merkle Tree certificate PKI trust anchor IDs |
-| <code>1.3.6.1.4.1.44947.<b>6</b></code>    | Let's Encrypt staging Merkle Tree certificate PKI trust anchor IDs |
+| <code>1.3.6.1.4.1.44947.<b>5</b></code>    | Let's Encrypt production Merkle Tree Certificate PKI trust anchor IDs |
+| <code>1.3.6.1.4.1.44947.<b>6</b></code>    | Let's Encrypt staging Merkle Tree Certificate PKI trust anchor IDs |
 | <code>1.3.6.1.4.1.44947.<b>7</b></code>    | Let's Encrypt production transparency logs |
 | <code>1.3.6.1.4.1.44947.<b>8</b></code>    | Let's Encrypt staging transparency logs |
