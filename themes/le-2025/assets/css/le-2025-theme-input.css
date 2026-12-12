@@ -382,7 +382,7 @@
 }
 @utility autoanchor {
   /* Autoanchor styles */
-  &a {
+  a& {
     @apply no-underline text-gray-400! text-[0.8em] ml-2;
   }
 }
