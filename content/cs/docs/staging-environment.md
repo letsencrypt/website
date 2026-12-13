@@ -99,7 +99,7 @@ Tyto zprostředkující certifikáty se mohou kdykoli změnit. Žádný systém 
 
 # Transparentnost certifikátů
 
-Staging prostředí používá několik testovacích logů CT. Certifikáty vydané ve staging prostředí obsahují SCT z těchto logů. Protože jde pouze o staging prostředí, nelze pomocí CT spolehlivě sledovat certifikáty, které v něm byly vydány.
+Staging prostředí používá několik testovacích logů CT. Certifikáty vydané na stagingu obsahují SCT z těchto logů. Protože jde pouze o staging prostředí, nelze pomocí CT spolehlivě sledovat certifikáty, které v něm byly vydány.
 
 Patří mezi ně [testovací logy](/docs/ct-logs#testing) Let's Encrypt i testovací logy dalších provozovatelů logů transparentnosti certifikátů.
 
