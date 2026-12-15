@@ -1,7 +1,7 @@
 ---
 title: Profiles
 slug: profiles
-lastmod: 2026-10-04
+lastmod: 2026-12-15
 show_lastmod: false
 ---
 
@@ -92,6 +92,14 @@ As of July 8, 2026, this profile is no longer available.
 Certificates issued with the tlsclient profile contained the TLS Client Auth EKU.
 It was otherwise identical to the classic profile.
 </div>
+
+## mtcshortlived
+
+The mtcshortlived profile issues a [Merkle Tree Certificate](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) with a 6-day lifetime. It only signs certificates with ML-DSA public keys.
+
+This profile is only enabled in Staging. It is for test use only.
+
+It is otherwise identical to the `shortlived` profile.
 
 # Selecting a Profile
 
