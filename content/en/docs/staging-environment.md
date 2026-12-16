@@ -1,7 +1,7 @@
 ---
 title: Staging Environment
 slug: staging-environment
-lastmod: 2026-04-10
+lastmod: 2026-12-16
 show_lastmod: 1
 ---
 
@@ -96,6 +96,21 @@ The staging environment has intermediate certificates that mimic production, iss
 * (STAGING) Fake Farro YR3
 
 These intermediates are subject to change at any time, and should not be pinned or trusted by any system. In general, you can expect the staging intermediates to parallel the corresponding production (trusted) intermediates. If strictly necessary, you can get full certificate details [here](https://github.com/letsencrypt/website/blob/main/static/certs/staging).
+
+## Merkle Tree Certificate Cosigner Keys
+
+The staging environment has two MTC cosigner keys, identified by their trust anchor IDs.
+
+* **1.3.6.1.4.1.44947.6.1**
+  * Key type: `ML-DSA-44`
+  * Certificate details: [der](/certs/staging/44947.6.1.der), [pem](/certs/staging/44947.6.1.pem), [txt](/certs/staging/44947.6.1.txt)
+  * Public key: [der](/certs/staging/44947.6.1.pub.der), [pem](/certs/staging/44947.6.1.pub.pem)
+* **1.3.6.1.4.1.44947.6.2**
+  * Key type: `ML-DSA-44`
+  * Certificate details: [der](/certs/staging/44947.6.2.der), [pem](/certs/staging/44947.6.2.pem), [txt](/certs/staging/44947.6.2.txt)
+  * Public key: [der](/certs/staging/44947.6.2.pub.der), [pem](/certs/staging/44947.6.2.pub.pem)
+
+These keys are subject to change at any time and should not be trusted by any system.
 
 # Certificate Transparency
 
