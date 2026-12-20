@@ -1,7 +1,7 @@
 ---
 title: Profiler
 slug: profiles
-lastmod: 2026-10-04
+lastmod: 2026-12-15
 show_lastmod: false
 ---
 
@@ -93,6 +93,14 @@ Certifikater udstedt med tlsclient profilen indeholder TLS Client Auth EKU.
 Den var ellers identisk med den klassiske profil.
 
 </div>
+
+## mtcshortlived
+
+Denne mtcshortlived profil udsteder en [Merkle Tree Certificate](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) med en 6-dages levetid. Det signerer kun certifikater med ML-DSA offentlige nøgler.
+
+Denne profil er kun aktiveret under Staging. Det er kun til testbrug.
+
+Profilen er ellers identisk med `shortlived`-profilen.
 
 # Valg af profil
 

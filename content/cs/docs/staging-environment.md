@@ -1,7 +1,7 @@
 ---
 title: Staging prostředí
 slug: staging-environment
-lastmod: 2026-04-10
+lastmod: 2026-12-16
 show_lastmod: 1
 ---
 
@@ -96,6 +96,21 @@ Staging prostředí používá zprostředkující certifikáty, které napodobuj
 * (STAGING) Fake Farro YR3
 
 Tyto zprostředkující certifikáty se mohou kdykoli změnit. Žádný systém by je proto neměl pinovat ani jim důvěřovat. Obecně lze očekávat, že zprostředkující certifikáty staging prostředí budou odpovídat příslušným produkčním (důvěryhodným) certifikátům. Pokud je to nezbytně nutné, úplné podrobnosti o certifikátech najdete [zde](https://github.com/letsencrypt/website/blob/main/static/certs/staging).
+
+## Klíče spolupodepisovatelů pro certifikáty založené na Merkleových stromech (MTC)
+
+Na stagingu jsou dva klíče spolupodepisovatelů MTC. Každý z nich má vlastní identifikátor kotvy důvěry.
+
+* **1.3.6.1.4.1.44947.6.1**
+  * Typ klíče: `ML-DSA-44`
+  * Podrobnosti o certifikátu: [der](/certs/staging/44947.6.1.der), [pem](/certs/staging/44947.6.1.pem), [txt](/certs/staging/44947.6.1.txt)
+  * Veřejný klíč: [der](/certs/staging/44947.6.1.pub.der), [pem](/certs/staging/44947.6.1.pub.pem)
+* **1.3.6.1.4.1.44947.6.2**
+  * Typ klíče: `ML-DSA-44`
+  * Podrobnosti o certifikátu: [der](/certs/staging/44947.6.2.der), [pem](/certs/staging/44947.6.2.pem), [txt](/certs/staging/44947.6.2.txt)
+  * Veřejný klíč: [der](/certs/staging/44947.6.2.pub.der), [pem](/certs/staging/44947.6.2.pub.pem)
+
+Tyto klíče se mohou kdykoli změnit. Žádný systém by jim neměl důvěřovat.
 
 # Transparentnost certifikátů
 
