@@ -1,7 +1,7 @@
 ---
 title: Profily
 slug: profiles
-lastmod: 2026-10-04
+lastmod: 2026-12-15
 show_lastmod: false
 ---
 
@@ -93,6 +93,14 @@ Certifikáty vydané s profilem tlsclient obsahovaly rozšířené použití kl�
 V ostatních ohledech byl profil shodný s profilem classic.
 
 </div>
+
+## mtcshortlived
+
+Profil mtcshortlived vydává [certifikáty založené na Merkleových stromech](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/) s platností 6 dní. Podepisuje jen certifikáty s veřejným klíčem ML-DSA.
+
+Tento profil je dostupný jen na stagingu. Slouží výhradně k testování.
+
+Jinak se od profilu `shortlived` neliší.
 
 # Výběr profilu
 

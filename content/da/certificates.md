@@ -2,7 +2,7 @@
 title: Chains of Trust
 linkTitle: Tillidskæder (Root og Intermediate Certifikater)
 slug: certificates
-lastmod: 2026-07-08
+lastmod: 2026-11-11
 show_lastmod: 1
 ---
 
@@ -35,7 +35,7 @@ Bemærk, at Root CAs ikke har udløbsdatoer på helt samme måde som andre certi
   * CRL værtsnavn: `x2.c.lencr.org`
   * Test websteder: [gyldigt](https://valid.x2.test-certs.letsencrypt.org/), [tilbagekaldt](https://revoked.x2.test-certs.letsencrypt.org/), [udløbet](https://expired.x2.test-certs.letsencrypt.org/)
 
-Disse root certifikater er endnu ikke inkluderet i Root Program Trust Stores, men vil snart blive indsendt:
+Følgende rod-certifikater er blevet forelagt til optagelse i Root Program Trust Stores, men er endnu ikke udbredt betroet:
 
 * **ISRG Root YE**
   * Emne: `C=US, O=ISRG, CN=Root YE`

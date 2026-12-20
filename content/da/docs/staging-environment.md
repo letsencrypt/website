@@ -1,7 +1,7 @@
 ---
 title: Stagning Miljø
 slug: staging-environment
-lastmod: 2026-04-10
+lastmod: 2026-12-16
 show_lastmod: 1
 ---
 
@@ -96,6 +96,21 @@ Staging miljøet har mellemliggende certifikater, der efterligner produktion, ud
 * (STAGING) Fake Farro YR3
 
 Disse mellemliggende certifikater er under forandring når som helst, og bør ikke være fastgjort eller betroet af noget system. Generelt kan du forvente mellemliggende certifikater sin er parallelle de tilsvarende produktion (betroet) mellemliggende certifikater. Hvis strengt nødvendigt, kan du få fulde certifikat detaljer [her](https://github.com/letsencrypt/website/blob/main/static/certs/staging).
+
+## Merkle Tree Certificate Medunderskriver Nøgler
+
+Stagingsmiljøet har to MTC medunderskriver nøgler, identificeret ved deres tillidsanker-ID'er.
+
+* **1.3.6.1.4.1.44947.6.1**
+  * Nøgletype: `ML-DSA-44`
+  * Certifikatoplysninger: [der](/certs/staging/44947.6.1.der), [pem](/certs/staging/44947.6.1.pem), [txt](/certs/staging/44947.6.1.txt)
+  * Offentlig nøgle: [der](/certs/staging/44947.6.1.pub.der), [pem](/certs/staging/44947.6.1.pub.pem)
+* **1.3.6.1.4.1.44947.6.2**
+  * Nøgletype: `ML-DSA-44`
+  * Certifikat detaljer: [der](/certs/staging/44947.6.2.der), [pem](/certs/staging/44947.6.2.pem), [txt](/certs/staging/44947.6.2.txt)
+  * Offentlig nøgle: [der](/certs/staging/44947.6.2.pub.der), [pem](/certs/staging/44947.6.2.pub.pem)
+
+Disse mellemliggende certifikatnøgler er under forandring når som helst, og bør ikke være betroet af noget system.
 
 # Certifikatets Gennemsigtighed
 
