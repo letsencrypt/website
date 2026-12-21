@@ -1,7 +1,7 @@
 ---
 title: En varm velkomst til ASN.1 og DER
 slug: a-warm-welcome-to-asn1-and-der
-lastmod: 2021-03-21
+lastmod: 2026-12-01
 ---
 
 Dette dokument giver en blid introduktion til de datastrukturer og formater, der definerer de certifikater, der anvendes i HTTPS. Det bør være tilgængeligt for alle med en lille smule datalogi erfaring og en smule bekendtskab med certifikater.
@@ -54,6 +54,15 @@ Dette dokument vil først beskrive de typer og notation der anvendes af ASN.1, o
 
 Data Typer
 =========
+
+
+
+
+
+BOOLEAN
+-------
+
+En BOOLEAN har to mulige værdier, TRUE (for sandt) eller FALSE (for falsk). For eksempel er det `critical` felt i en X.509 certifikatudvidelse en BOOLEAN. Dens standard er FALSE, så DER udelader feltet, når udvidelsen ikke er kritisk.
 
 
 
@@ -326,6 +335,7 @@ table {
 
 | Mærke (decimal) |    Mærke (hex) | Type                  |
 | ---------------:| --------------:| --------------------- |
+|               1 |             01 | BOOLEAN               |
 |               2 |             02 | HELTAL (INTEGER)      |
 |               3 |             03 | BIT STRING            |
 |               4 |             04 | OKTET STRING          |
@@ -487,7 +497,7 @@ Konstrueret vs Primitive
 
 Bit 6 af den første tag byte bruges til at angive, om værdien er kodet i primitiv form eller konstrueret form. Primitiv kodning repræsenterer værdien direkte - for eksempel i en UTF8String vil værdien udelukkende bestå af selve strengen i UTF-8 bytes. Konstrueret kodning repræsenterer værdien som en sammenkædning af andre kodede værdier. For eksempel, som beskrevet i afsnittet "Ubestemt længde", en UTF8String i konstrueret kodning vil bestå af flere kodede UTF8Strings (hver med et tag og længde), sammenkædet sammen. Længden af den samlede UTF8String vil være den samlede længde, i bytes, af alle disse sammenkædede kodede værdier. Konstrueret kodning kan bruge enten bestemt eller ubestemt længde. Primitiv kodning bruger altid bestemt længde, fordi der ikke er nogen måde at udtrykke ubestemt længde uden at bruge konstrueret kodning.
 
-INTEGER, OBJEKT IDENTIFIKATOR og NULL skal bruge primitiv kodning. SEKVENS, SEKVENS AF, SÆT og SÆT AF skal anvende konstrueret kodning (fordi de i sagens natur er sammenfaldende med flere værdier). BIT STRENG, OKTET STRENG, UTCTime, GeneralizedTime, og de forskellige strengtyper kan bruge enten primitiv kodning eller konstrueret kodning, efter afsenderens skøn\-- i BER. I DER skal alle typer, der har et indkodningsvalg mellem primitive og konstruerede dog anvende kodningen primitive indkodning.
+BOOLEAN, INTEGER, OBJEKT IDENTIFIKATOR og NULL skal bruge primitiv kodning. SEKVENS, SEKVENS AF, SÆT og SÆT AF skal anvende konstrueret kodning (fordi de i sagens natur er sammenfaldende med flere værdier). BIT STRENG, OKTET STRENG, UTCTime, GeneralizedTime, og de forskellige strengtyper kan bruge enten primitiv kodning eller konstrueret kodning, efter afsenderens skøn\-- i BER. I DER skal alle typer, der har et indkodningsvalg mellem primitive og konstruerede dog anvende kodningen primitive indkodning.
 
 
 
@@ -568,6 +578,15 @@ Indkodning af specifikke typer
 ==========================
 
 I dette afsnit vil vi tale om, hvordan værdien af hver type er indkodet, med eksempler.
+
+
+
+
+
+BOOLEAN indkoding
+----------------
+
+En BOOLEAN bruger en enkelt værdi byte. BER bruger 00 til FALSE og tillader enhver ikke-nul byte til TRUE. DER kræver FF for TRUE. Herunder mærket og længde de komplette DER kodninger er `01 01 00` for FALSE og `01 01 FF` for TRUE.
 
 
 
