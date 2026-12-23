@@ -1,5 +1,5 @@
 {
-	"lastmod": "2026-07-22",
+	"lastmod": "2026-12-24",
 	"categories": [
 		"Bash",
 		"C",
@@ -568,17 +568,14 @@
 			"category": "C"
 		},
 		{
-			"name": "App Service Acmebot",
-			"url": "https://github.com/shibayan/appservice-acmebot",
+			"name": "Acmebot for Microsoft Azure",
+			"url": "https://github.com/polymind-inc/acmebot",
 			"category": "Microsoft Azure",
-			"comments": "(Compatible with Azure Web Apps / Functions / Web App for Containers)",
-			"last_commit": 1756155435
-		},
-		{
-			"name": "Key Vault Acmebot",
-			"url": "https://github.com/shibayan/keyvault-acmebot",
-			"category": "Microsoft Azure",
-			"comments": "(Works with Azure Key Vault Certificates)",
+			"comments": "(Stores certificates in Azure Key Vault for App Service, Application Gateway, Front Door and other Azure services)",
+			"challenges": {
+				"HTTP-01": "false",
+				"DNS-01": "true"
+			},
 			"last_commit": 1756130953
 		},
 		{
