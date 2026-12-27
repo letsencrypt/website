@@ -1,7 +1,7 @@
 ---
 title: 证书配置
 slug: profiles
-lastmod: 2026-10-04
+lastmod: 2026-12-15
 show_lastmod: false
 ---
 
@@ -92,6 +92,14 @@ shortlived 配置与 tlsserver 相同，只有一个重要的区别：证书有�
 采用 tlsclient 配置颁发的证书带有 TLS 客户端认证 EKU，除此之外与 classic 配置完全相同。
 
 </div>
+
+## mtcshortlived
+
+mtcshortlived 配置签发的是 [Merkle 树证书](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/)，有效期为 6 天。该配置只能签发使用 ML-DSA 公钥的证书。
+
+目前此配置只对测试环境开放，仅用作测试目的。
+
+除上述特征外，该配置与 `shortlived` 完全相同。
 
 # 选择配置
 
