@@ -1,7 +1,7 @@
 ---
 title: 测试环境
 slug: staging-environment
-lastmod: 2026-04-10
+lastmod: 2026-12-16
 show_lastmod: 1
 ---
 
@@ -96,6 +96,21 @@ show_lastmod: 1
 * (STAGING) Fake Farro YR3
 
 这些中间证书随时可能变更，任何系统都不应加以固定或信任。一般而言，您可以认为测试环境的中间证书与生产环境中可信的中间证书一一对应。如果确有必要，您还可以在[此处](https://github.com/letsencrypt/website/blob/main/static/certs/staging)获取详尽的证书信息。
+
+## Merkle 树证书共同签发者密钥
+
+测试环境有两个 MTC 共同签发者密钥，各由其信任锚点 ID 标识。
+
+* **1.3.6.1.4.1.44947.6.1**
+  * 密钥类型：`ML-DSA-44`
+  * 证书详细信息：[der](/certs/staging/44947.6.1.der)、[pem](/certs/staging/44947.6.1.pem)、[txt](/certs/staging/44947.6.1.txt)
+  * 公钥：[der](/certs/staging/44947.6.1.pub.der)、[pem](/certs/staging/44947.6.1.pub.pem)
+* **1.3.6.1.4.1.44947.6.2**
+  * 密钥类型：`ML-DSA-44`
+  * 证书详细信息：[der](/certs/staging/44947.6.2.der)、[pem](/certs/staging/44947.6.2.pem)、[txt](/certs/staging/44947.6.2.txt)
+  * 公钥：[der](/certs/staging/44947.6.2.pub.der)、[pem](/certs/staging/44947.6.2.pub.pem)
+
+这些密钥随时可能变更，任何系统都不应予以信任。
 
 # 证书透明化
 
