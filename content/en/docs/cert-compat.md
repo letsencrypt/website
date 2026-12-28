@@ -1,7 +1,7 @@
 ---
 title: Certificate Compatibility
 slug: certificate-compatibility
-lastmod: 2025-01-19
+lastmod: 2026-12-28
 show_lastmod: 1
 ---
 
@@ -26,6 +26,7 @@ If your platform is not listed here, we appreciate [pull requests](https://githu
 * NSS >= [3.26](https://nss-crypto.org/reference/security/nss/legacy/nss_releases/nss_3.26_release_notes/index.html)
 * Chrome >= [105](https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/faq.md#when-are-these-changes-taking-place) (earlier versions use the operating system trust store)
 * PlayStation >= [PS4 v8.0.0](https://web.archive.org/web/20210306180757/https://www.sie.com/content/dam/corporate/jp/guideline/PS4_Web_Content-Guidelines_e.pdf)
+* FreeBSD >= [12.2](https://cgit.freebsd.org/src/commit/?id=b25bf676f0db2a0cf15b6187d54d2cffe68f4fc4)
 
 # Platforms that trust ISRG Root X2
 
@@ -40,5 +41,6 @@ If your platform is not listed here, we appreciate [pull requests](https://githu
 * Java >= [8u401](https://www.oracle.com/java/technologies/javase/8u401-relnotes.html#JDK-8317374), [11.0.22](https://www.oracle.com/java/technologies/javase/11-0-22-relnotes.html#JDK-8317374), [17.0.10](https://www.oracle.com/java/technologies/javase/17-0-10-relnotes.html#JDK-8317374), [21.0.2](https://www.oracle.com/java/technologies/javase/21-0-2-relnotes.html#JDK-8317374), [22+](https://www.oracle.com/java/technologies/javase/22-relnote-issues.html#JDK-8317374)
 * NSS >= [3.74](https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_74.html)
 * Chrome >= [105](https://chromium.googlesource.com/chromium/src/+/main/net/data/ssl/chrome_root_store/faq.md#when-are-these-changes-taking-place) (earlier versions use the operating system trust store)
+* FreeBSD >= [13.3](https://cgit.freebsd.org/src/commit/?id=ee0aa1ce12b3caea34477a31e9d2111a329e33b9)
 
 In addition, all platforms which trust ISRG Root X1 also trust the [cross-signed version of ISRG Root X2](/certificates#root-cas).
